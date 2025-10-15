@@ -1,0 +1,486 @@
+/* --- MINECRAFT/BLOCKY THEME: CONSOLIDATED CSS (FINAL REVISION) --- */
+
+/* --- GLOBAL STYLES & UTILITY --- */
+
+/* Scrollbar to look like a Minecraft Inventory/Selection bar */
+::-webkit-scrollbar {
+    width: 12px;
+    height: 12px;
+    background: #474747; /* Dark stone base */
+    border-left: 2px solid #333;
+    border-top: 2px solid #333;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #b08968; /* Wood block/Handle color */
+    border: 2px solid #333; /* Dark outline */
+    border-radius: 0;
+}
+
+/* Custom selection highlight (like a block selector cursor) */
+::selection {
+    background: rgba(112, 148, 78, 0.7); /* Semi-transparent grass color */
+    color: #fff;
+    text-shadow: none;
+}
+
+body {
+    margin: 0;
+    background: #474747; /* Dark stone base */
+    font-family: 'Press Start 2P', 'Consolas', monospace; 
+    display: flex;
+    min-height: 100vh;
+}
+
+/* --- TYPOGRAPHY & HEADINGS --- */
+
+h1, h2 {
+    color: #fff; 
+    font-family: 'Press Start 2P', 'Consolas', monospace; 
+    font-weight: 400; 
+    letter-spacing: 0; 
+    text-shadow: 2px 2px 0 #333; 
+    animation: minecraft-flicker 4s infinite step-end;
+}
+
+@keyframes minecraft-flicker {
+    0%, 100% { opacity: 1; }
+    40% { opacity: 0.95; }
+    50% { opacity: 1; }
+    90% { opacity: 0.97; }
+}
+
+section {
+    background: #a9a9a9; /* Lighter Stone/Cobblestone block color */
+    border-radius: 0; 
+    box-shadow: 4px 4px 0 #555, 0 0 0 4px #333; 
+    padding: 30px;
+    transition: all 0.1s linear; 
+    border: none; 
+}
+
+section:hover {
+    box-shadow: 6px 6px 0 #555, 0 0 0 4px #333;
+    transform: translate(-2px, -2px); 
+}
+
+/* --- NAVBAR (MAIN MENU BLOCK) --- */
+
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%; 
+    height: 60px; 
+    background: #555; 
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 1000;
+    padding: 0 40px;
+    box-sizing: border-box; 
+    border-bottom: 5px solid #333; 
+    border-top: 2px solid #666; 
+}
+
+.navbar-logo {
+    font-size: 1.8rem;
+    font-weight: 400;
+    letter-spacing: 0;
+    color: #fff; 
+    text-shadow: 2px 2px 0 #333;
+    font-family: 'Press Start 2P', 'Consolas', monospace;
+}
+
+.navbar-links {
+    list-style: none;
+    display: flex;
+    gap: 10px; 
+    margin: 0;
+    padding: 0;
+}
+
+.navbar-links li a {
+    color: #fff; 
+    text-decoration: none;
+    font-size: 0.8rem;
+    font-weight: 400;
+    padding: 8px 14px; 
+    border-radius: 0; 
+    transition: all 0.1s linear;
+    text-transform: uppercase;
+    
+    background: #70944e; /* Grass Block Color */
+    border: 3px solid #333; 
+    text-shadow: 1px 1px 0 #333;
+    border-right: 3px solid #333; 
+}
+
+.navbar-links li a:hover {
+    background: #8b573a; /* Dirt/Wood Color on hover */
+    color: #ff0; 
+    box-shadow: 2px 2px 0 #333; 
+    transform: translate(1px, 1px); 
+    text-shadow: 1px 1px 0 #8b573a;
+}
+
+.navbar-links li:last-child a {
+    border-right: 3px solid #333; 
+}
+
+
+/* --- SIDEBAR (INVENTORY/MENU) --- */
+
+.sidebar {
+    position: fixed;
+    top: 65px; 
+    left: 0;
+    width: 220px;
+    height: calc(100vh - 65px);
+    background: #474747; 
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 20px;
+    z-index: 999;
+    border-right: 4px solid #333;
+    box-shadow: none;
+}
+
+.profile-pic {
+    width: 100px;
+    height: 100px;
+    border-radius: 0; 
+    object-fit: cover;
+    border: 4px solid #b08968; 
+    margin-bottom: 20px;
+    box-shadow: 4px 4px 0 #333;
+    transition: transform 0.1s linear;
+}
+
+.profile-pic:hover {
+    transform: rotate(0) scale(1.05); 
+}
+
+.profile-name {
+    color: #ff0; 
+    font-size: 1.2rem;
+    font-weight: 400;
+    margin-bottom: 20px;
+    text-align: center;
+    letter-spacing: 0;
+    text-shadow: 2px 2px 0 #333;
+}
+
+.sidebar-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    width: 100%;
+}
+
+.sidebar-links li {
+    margin: 5px 0;
+    text-align: left; 
+}
+
+.sidebar-links li a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 400;
+    padding: 10px 15px;
+    border-radius: 0; 
+    display: block;
+    border-left: 5px solid transparent;
+    transition: all 0.1s linear;
+    text-transform: uppercase;
+    text-shadow: 1px 1px 0 #333;
+}
+
+.sidebar-links li a:hover {
+    background: #7f7f7f; 
+    color: #ff0;
+    border-left: 5px solid #ff0; 
+    transform: none; 
+}
+
+
+/* --- MAIN CONTENT --- */
+
+.main-content {
+    margin-left: 220px; 
+    margin-top: 65px; 
+    padding: 40px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+/* --- BLOCKY BUTTON (Crafting Button) --- */
+
+.brutalist-button {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    width: 200px; 
+    height: 50px; 
+    background-color: #b08968; 
+    color: #fff;
+    text-decoration: none;
+    font-family: 'Press Start 2P', monospace;
+    font-weight: 400;
+    border: none;
+    outline: none;
+    box-shadow: 4px 4px 0 #333; 
+    transition: all 0.05s linear; 
+    padding: 0 10px;
+    box-sizing: border-box;
+    position: relative;
+    overflow: visible; 
+    clip-path: none; 
+}
+
+.brutalist-button:hover {
+    transform: translate(2px, 2px); 
+    box-shadow: 2px 2px 0 #333; 
+    background-color: #70944e; 
+    color: #ff0;
+    animation: none; 
+}
+
+.brutalist-button:active {
+    transform: translate(4px, 4px); 
+    box-shadow: 0 0 0 #333;
+    background-color: #8b573a; 
+    color: #fff; 
+}
+
+/* Crafting Icon */
+.ms-logo {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2px; 
+    width: 20px;
+    height: 20px;
+    margin-right: 10px;
+    flex-shrink: 0;
+    transition: none;
+}
+
+.ms-logo-square:nth-child(1) { background-color: #b08968; } 
+.ms-logo-square:nth-child(2) { background-color: #7f7f7f; } 
+.ms-logo-square:nth-child(3) { background-color: #70944e; } 
+.ms-logo-square:nth-child(4) { background-color: #8b573a; } 
+
+.button-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+    transition: none;
+    position: relative;
+    z-index: 1;
+    text-shadow: 1px 1px 0 #333;
+}
+
+.brutalist-button:hover .button-text {
+    transform: none; 
+}
+
+.button-text span:first-child {
+    font-size: 8px;
+    text-transform: uppercase;
+}
+
+.button-text span:last-child {
+    font-size: 14px;
+    text-transform: uppercase;
+}
+
+/* --- CARD (Resource Block) --- */
+
+.card-title {
+    color: #fff; 
+    font-size: 1.4em;
+    font-weight: 400;
+    text-shadow: 2px 2px 0 #333;
+    font-family: 'Press Start 2P', monospace;
+}
+
+.small-desc {
+    font-size: 0.9em;
+    font-weight: 400;
+    color: #333; 
+    font-family: Arial, sans-serif; 
+}
+
+.go-corner {
+    display: none; 
+}
+
+.card {
+    display: block;
+    position: relative;
+    width: 950px; 
+    max-height: 350px;
+    background-color: #7f7f7f; 
+    border-radius: 0;
+    padding: 2em 1.5em;
+    margin: 12px 0;
+    text-decoration: none;
+    z-index: 0;
+    overflow: visible; 
+    background: #7f7f7f;
+    border: none;
+    box-shadow: 4px 4px 0 #333, 0 0 0 4px #555; 
+}
+
+.card:before {
+    content: '';
+    display: none; 
+}
+
+.card:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 #333, 0 0 0 4px #555;
+}
+
+.card:hover .small-desc,
+.card:hover .card-title {
+    transition: none;
+    color: #ff0; 
+    text-shadow: 2px 2px 0 #333;
+}
+
+/* --- ANIMATED LOGO --- */
+
+.animated-logo {
+    font-family: 'Press Start 2P', 'Consolas', monospace;
+    font-size: 2rem;
+    font-weight: 400;
+    letter-spacing: 0;
+    color: #fff;
+    text-shadow: 2px 2px 0 #333, 4px 4px 0 #8b573a; 
+    animation: minecraft-flicker 4s infinite step-end; 
+}
+
+
+/* --- SOCIAL ICONS (Item Blocks) --- */
+
+.wrapper {
+    display: flex;
+    justify-content: center;
+    list-style: none;
+    padding: 0;
+    margin-top: 20px;
+}
+
+.wrapper .icon {
+    position: relative;
+    background: #b08968; /* Default Wood block */
+    border: none;
+    border-radius: 0; 
+    margin: 8px;
+    width: 40px;
+    height: 40px;
+    font-size: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #fff;
+    box-shadow: 3px 3px 0 #333; 
+    transition: all 0.05s linear;
+}
+
+.wrapper .icon:hover {
+    transform: translate(-1px, -1px) scale(1.1);
+    box-shadow: 4px 4px 0 #333;
+    /* Add a yellow glow to simulate item enchantment */
+    outline: 2px solid #ff0; 
+    outline-offset: -2px;
+}
+
+.wrapper .tooltip {
+    /* Tooltip styling like an item name tag */
+    background: #ff0; 
+    color: #333;
+    font-family: 'Press Start 2P', monospace;
+    font-weight: 400;
+    text-shadow: none;
+    padding: 3px 6px;
+    font-size: 12px;
+    top: -45px;
+    opacity: 0;
+    transition: all 0.1s linear;
+    border-radius: 2px;
+}
+
+.wrapper .tooltip::before {
+    background: #ff0;
+}
+
+/* Color variations on hover (Solid Block colors) */
+/* FACEBOOK: Blue wool/Lapis (Slightly darker blue for contrast) */
+.wrapper .facebook:hover { background: #1e40af; }
+.wrapper .facebook:hover .tooltip, .wrapper .facebook:hover .tooltip::before { background: #1e40af; color: #fff; }
+
+/* TWITTER: Diamond/Cyan (Brighter, more vibrant Cyan/Diamond color) */
+.wrapper .twitter:hover { background: #34d399; }
+.wrapper .twitter:hover .tooltip, .wrapper .twitter:hover .tooltip::before { background: #34d399; color: #333; }
+
+/* INSTAGRAM: Redstone/Red wool (Vibrant Red) */
+.wrapper .instagram:hover { background: #ef4444; }
+.wrapper .instagram:hover .tooltip, .wrapper .instagram:hover .tooltip::before { background: #ef4444; color: #fff; }
+
+/* --- RESPONSIVENESS ADJUSTED --- */
+
+@media (max-width: 900px) {
+    .sidebar {
+        width: 60px; 
+        padding-top: 10px;
+        border-top-right-radius: 0;
+    }
+    .profile-name, .sidebar-links li a span {
+        display: none;
+    }
+    .profile-pic {
+        width: 35px;
+        height: 35px;
+        margin-bottom: 10px;
+    }
+    .sidebar-links li a {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 10px 0;
+        border-left: none; 
+    }
+    .sidebar-links li a:hover {
+        transform: none; 
+        border-left: none;
+        border-bottom: 4px solid #ff0; 
+    }
+    .main-content {
+        margin-left: 60px;
+        padding: 15px;
+        margin-top: 65px;
+    }
+    .navbar-links {
+        gap: 8px;
+    }
+}
+
+@media (max-width: 600px) {
+    .navbar {
+        padding: 0 5px;
+    }
+    .main-content {
+        padding: 5px;
+    }
+    .card {
+        padding: 1em;
+    }
+}
